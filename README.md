@@ -218,15 +218,16 @@ Open `http://localhost:5173`.
 Deploy as two Render services from the same Git repository:
 
 ### 1. Backend Web Service
-- **Root Directory**: `salarite-vhr/backend`
+- **Root Directory**: `backend`
 - **Environment**: `Python 3`
 - **Build Command**: `pip install -r requirements.txt`
 - **Start Command**: `uvicorn main:app --host 0.0.0.0 --port $PORT`
 - **Environment Variables**:
-  - `FRONTEND_URL` = `https://<your-frontend-service>.onrender.com`
+  - `PYTHON_VERSION` = `3.12.8`
+  - `FRONTEND_URL` = `https://<your-frontend-service>.onrender.com` (or `*` during initial testing)
 
 ### 2. Frontend Static Site
-- **Root Directory**: `salarite-vhr/frontend`
+- **Root Directory**: `frontend`
 - **Build Command**: `npm install && npm run build`
 - **Publish Directory**: `dist`
 - **Environment Variables**:

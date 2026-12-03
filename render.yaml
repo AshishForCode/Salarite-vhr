@@ -9,10 +9,12 @@ services:
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
-      # Set to your deployed Render static site URL (e.g. https://salarite-vhr-frontend.onrender.com)
-      # after the Blueprint creates both services, or "*" for open demo access.
+      # Pin Python 3.12 so pip uses prebuilt wheels for pydantic-core/sqlalchemy.
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      # Replace "*" with your deployed frontend URL once created to lock down CORS.
       - key: FRONTEND_URL
-        sync: false
+        value: "*"
 
   # React (Vite) static frontend
   - type: web
