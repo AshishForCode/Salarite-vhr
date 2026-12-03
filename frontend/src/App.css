@@ -244,12 +244,6 @@ a {
   margin: 0;
 }
 
-.success-text {
-  color: #15803d;
-  font-size: 0.88rem;
-  margin: 0;
-}
-
 .error-banner {
   display: flex;
   align-items: center;
@@ -505,20 +499,6 @@ a {
 
 .link-btn:hover {
   text-decoration: underline;
-}
-
-@media (max-width: 900px) {
-  .dashboard-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .hr-task-list {
@@ -838,14 +818,6 @@ a {
   cursor: not-allowed;
 }
 
-@media (max-width: 900px) {
-  .form-grid-3,
-  .mode-card-grid,
-  .video-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 .header-actions {
   display: flex;
   align-items: center;
@@ -924,6 +896,23 @@ a {
   line-height: 1;
   cursor: pointer;
   padding: 0 2px;
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid,
+  .form-grid-3,
+  .mode-card-grid,
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
