@@ -1,0 +1,35 @@
+services:
+  # FastAPI + SQLite + WebSocket backend
+  - type: web
+    name: salarite-vhr-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      # Set to your deployed Render static site URL (e.g. https://salarite-vhr-frontend.onrender.com)
+      # after the Blueprint creates both services, or "*" for open demo access.
+      - key: FRONTEND_URL
+        sync: false
+
+  # React (Vite) static frontend
+  - type: web
+    name: salarite-vhr-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      # Automatically injects the backend's public https://*.onrender.com URL at build time.
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: salarite-vhr-api
+          envVarKey: RENDER_EXTERNAL_URL
+    routes:
+      # Required so refreshing React Router paths (/employer, /hr, /room/1) serves index.html.
+      - type: rewrite
+        source: /*
+        destination: /index.html
