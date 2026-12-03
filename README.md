@@ -2,6 +2,8 @@
 
 A mini Virtual HR + Applicant Tracking System (ATS) dashboard built for **Salarite**. Employers assign hiring tasks to a Virtual HR, Virtual HR updates task progress and schedules candidate interviews (`Voice`, `Video`, or `Chat`), and Employers monitor everything in real time.
 
+> **Reviewer Quickstart**: Open `/login` and use the one-click demo buttons (`employer@demo.com` / `hr@demo.com`, password `demo123`). If the free-tier Render backend is asleep, the first request may take ~30–45 seconds to wake up.
+
 ---
 
 ## Features
@@ -10,7 +12,7 @@ A mini Virtual HR + Applicant Tracking System (ATS) dashboard built for **Salari
 - **Employer Dashboard (`/employer`)**:
   - Live summary cards (`Total`, `Pending`, `In Progress`, `Completed`)
   - Task assignment form with validation and toast feedback
-  - Live task table with status badges, progress bars, priorities, and due dates
+  - Live task table with status filter tabs, status badges, progress bars, priorities, and due dates
   - Live Activity Feed (`GET /activities`) and Upcoming Interviews panel
 - **Virtual HR Dashboard (`/hr`)**:
   - Filtered view showing only tasks assigned to the logged-in HR

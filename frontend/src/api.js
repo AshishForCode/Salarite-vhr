@@ -33,6 +33,10 @@ export function login(email, password) {
   })
 }
 
+export function pingHealth() {
+  return request('/health')
+}
+
 export function getUsers(role) {
   const qs = role ? `?role=${encodeURIComponent(role)}` : ''
   return request(`/users${qs}`)

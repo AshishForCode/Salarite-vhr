@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import { login } from '../api'
+import { login, pingHealth } from '../api'
 import { getRoleHome, getStoredUser, setStoredUser } from '../utils'
 
 export default function LoginPage({ onLogin, onNotify }) {
@@ -11,6 +11,14 @@ export default function LoginPage({ onLogin, onNotify }) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [slowWakeNotice, setSlowWakeNotice] = useState(false)
+
+  // Silently wake up the Render free-tier backend as soon as /login opens.
+  useEffect(() => {
+    if (!existingUser) {
+      pingHealth().catch(() => {})
+    }
+  }, [existingUser])
 
   // Skip the login screen if a valid user session is already saved.
   if (existingUser) {
@@ -21,6 +29,13 @@ export default function LoginPage({ onLogin, onNotify }) {
     e.preventDefault()
     setError('')
     setLoading(true)
+    setSlowWakeNotice(false)
+
+    // Reassure reviewers if a sleeping Render free-tier backend takes >3s to wake up.
+    const wakeTimer = setTimeout(() => {
+      setSlowWakeNotice(true)
+    }, 3000)
+
     try {
       const user = await login(email, password)
       setStoredUser(user)
@@ -32,6 +47,8 @@ export default function LoginPage({ onLogin, onNotify }) {
       setError(message)
       if (onNotify) onNotify(message, 'error')
     } finally {
+      clearTimeout(wakeTimer)
+      setSlowWakeNotice(false)
       setLoading(false)
     }
   }
@@ -72,6 +89,11 @@ export default function LoginPage({ onLogin, onNotify }) {
           </label>
 
           {error && <p className="error-text">{error}</p>}
+          {slowWakeNotice && (
+            <p className="wake-hint">
+              Waking up backend server (free-tier cold start can take ~30s)...
+            </p>
+          )}
 
           <button type="submit" className="btn-primary" disabled={loading}>
             {loading ? 'Signing in...' : 'Sign In'}
