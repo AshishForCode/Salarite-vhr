@@ -2,7 +2,13 @@
 
 A mini Virtual HR + Applicant Tracking System (ATS) dashboard built for **Salarite**. Employers assign hiring tasks to a Virtual HR, Virtual HR updates task progress and schedules candidate interviews (`Voice`, `Video`, or `Chat`), and Employers monitor everything in real time.
 
-> **Reviewer Quickstart**: Open `/login` and use the one-click demo buttons (`employer@demo.com` / `hr@demo.com`, password `demo123`). If the free-tier Render backend is asleep, the first request may take ~30–45 seconds to wake up.
+## Live Demo
+
+- **Live App (Frontend)**: https://salarite-vhr-frontend.onrender.com
+- **API & Swagger Docs (Backend)**: https://salarite-vhr-api.onrender.com/docs
+- **Health Check**: https://salarite-vhr-api.onrender.com/health
+
+> **Reviewer Quickstart**: Open https://salarite-vhr-frontend.onrender.com/login and use the one-click demo buttons (`employer@demo.com` / `hr@demo.com`, password `demo123`). If the free-tier Render backend is asleep, the first request may take ~30–45 seconds to wake up.
 
 ---
 
@@ -226,20 +232,20 @@ Deploy as two Render services from the same Git repository:
 - **Start Command**: `uvicorn main:app --host 0.0.0.0 --port $PORT`
 - **Environment Variables**:
   - `PYTHON_VERSION` = `3.12.8`
-  - `FRONTEND_URL` = `https://<your-frontend-service>.onrender.com` (or `*` during initial testing)
+  - `FRONTEND_URL` = `https://salarite-vhr-frontend.onrender.com` (or `*` during initial testing)
 
 ### 2. Frontend Static Site
 - **Root Directory**: `frontend`
 - **Build Command**: `npm install && npm run build`
 - **Publish Directory**: `dist`
 - **Environment Variables**:
-  - `VITE_API_URL` = `https://<your-backend-service>.onrender.com`
+  - `VITE_API_URL` = `https://salarite-vhr-api.onrender.com`
 - **Redirects / Rewrites** (required for React Router deep links like `/employer` or `/room/1`):
   - Source: `/*` -> Destination: `/index.html` -> Action: `Rewrite`
 
 ### Post-Deploy Checklist
-1. Open `https://<your-backend-service>.onrender.com/health` and confirm `{"status": "ok"}`.
-2. Open `https://<your-frontend-service>.onrender.com`, sign in as Employer, and check DevTools -> Network to confirm API calls succeed with no CORS errors and `/ws` connects over `wss://`.
+1. Open https://salarite-vhr-api.onrender.com/health and confirm `{"status": "ok"}`.
+2. Open https://salarite-vhr-frontend.onrender.com, sign in as Employer, and check DevTools -> Network to confirm API calls succeed with no CORS errors and `/ws` connects over `wss://`.
 3. Refresh the browser directly on `/employer` to verify the Render SPA rewrite rule works.
 4. Test the 2-browser live flow (note: Render free-tier services may take ~30–50 seconds to wake up after inactivity).
 
